@@ -6,6 +6,7 @@ from agno.tools.duckduckgo import DuckDuckGoTools
 from agno.tools.workspace import Workspace
 from agno.os import AgentOS
 from dotenv import load_dotenv
+import os
 
 load_dotenv()
 
@@ -40,4 +41,9 @@ agent_os = AgentOS(
 app = agent_os.get_app()
 
 if __name__ == "__main__":
-    agent_os.serve(app="agentos:app", reload=True)
+    agent_os.serve(
+        app="agentos:app",
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 7777)),
+        reload=False,
+    )
