@@ -11,6 +11,7 @@ import os
 load_dotenv()
 
 web_search_agent = Agent(
+    id="web-search-agent",
     name="Web Search Agent",
     role="You are a web search agent that can search the web for information using DuckDuckGo.",
     model=Groq(id="openai/gpt-oss-120b", temperature=0.7,top_p=0.9),
@@ -20,6 +21,7 @@ web_search_agent = Agent(
 )
 
 financial_agent = Agent(
+    id="financial-agent",
     name="Financial Agent",
     role="You are a financial agent that can provide financial information and analysis using YFinance.",
         model=Groq(id="openai/gpt-oss-120b"),
@@ -36,6 +38,10 @@ agent_os = AgentOS(
         web_search_agent,
         financial_agent,
     ],
+    # Allows the standalone chat page (hosted on a different domain) to call
+    # this API from the browser. Tighten this to your chat page's exact
+    # origin once you know it, e.g. ["https://your-chat-page.onrender.com"]
+    cors_allowed_origins=["*"],
 )
 
 app = agent_os.get_app()
