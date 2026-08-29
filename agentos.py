@@ -13,7 +13,7 @@ web_search_agent = Agent(
     id="web-search-agent",
     name="Web Search Agent",
     role="You search the web for information using Tavily.",
-    model=Groq(id="llama-3.1-8b-instant", temperature=0.7,top_p=0.9),
+    model=Groq(id="openai/gpt-oss-20b", temperature=0.7,top_p=0.9),
     tools=[TavilyTools()],
     instructions="Use the Tavily search tool to find relevant, current information. Provide concise and accurate responses based on the search results.",
     markdown=True,
