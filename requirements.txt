@@ -1,6 +1,6 @@
 agno
 python-dotenv
-ddgs
+tavily-python
 packaging
 yfinance
 uvicorn

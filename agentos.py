@@ -2,7 +2,7 @@ from agno.agent import Agent
 from agno.team.team import Team
 from agno.models.groq import Groq
 from agno.tools.yfinance import YFinanceTools
-from agno.tools.duckduckgo import DuckDuckGoTools
+from agno.tools.tavily import TavilyTools
 from agno.os import AgentOS
 from dotenv import load_dotenv
 import os
@@ -12,10 +12,10 @@ load_dotenv()
 web_search_agent = Agent(
     id="web-search-agent",
     name="Web Search Agent",
-    role="You are a web search agent that can search the web for information using DuckDuckGo.",
-    model=Groq(id="qwen/qwen3.8-27b", temperature=0.7,top_p=0.9),
-    tools=[DuckDuckGoTools()],
-    instructions="You are a web search agent that can search the web for information using DuckDuckGo. You can use the DuckDuckGo tool to perform searches and retrieve relevant information. Please provide concise and accurate responses based on the search results.",
+    role="You search the web for information using Tavily.",
+    model=Groq(id="llama-3.1-8b-instant", temperature=0.7,top_p=0.9),
+    tools=[TavilyTools()],
+    instructions="Use the Tavily search tool to find relevant, current information. Provide concise and accurate responses based on the search results.",
     markdown=True,
 )
 
@@ -23,7 +23,7 @@ financial_agent = Agent(
     id="financial-agent",
     name="Financial Agent",
     role="You are a financial agent that can provide financial information and analysis using YFinance.",
-        model=Groq(id="qwen/qwen3.8-27b"),
+        model=Groq(id="openai/gpt-oss-120b"),
     tools=[YFinanceTools()],
     instructions=[
         "Use table format for all responses.",
@@ -35,7 +35,7 @@ financial_team = Team(
     id="financial-team",
     name="Financial Research Team",
     members=[web_search_agent, financial_agent],
-    model=Groq(id="qwen/qwen3.8-27b"),
+    model=Groq(id="openai/gpt-oss-120b"),
     instructions=[
         "You lead a team with a Web Search Agent and a Financial Agent.",
         "Decide which member(s) can best answer the user's question and route to them.",
