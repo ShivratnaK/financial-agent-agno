@@ -1,6 +1,6 @@
 agno
 python-dotenv
-duckduckgo-search
+ddgs
 packaging
 yfinance
 uvicorn
