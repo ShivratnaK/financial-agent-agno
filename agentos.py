@@ -3,7 +3,6 @@ from agno.team.team import Team
 from agno.models.groq import Groq
 from agno.tools.yfinance import YFinanceTools
 from agno.tools.duckduckgo import DuckDuckGoTools
-from agno.tools.workspace import Workspace
 from agno.os import AgentOS
 from dotenv import load_dotenv
 import os
@@ -32,11 +31,30 @@ financial_agent = Agent(
     ],
     markdown=True
 )
+financial_team = Team(
+    id="financial-team",
+    name="Financial Research Team",
+    members=[web_search_agent, financial_agent],
+    model=Groq(id="openai/gpt-oss-120b"),
+    instructions=[
+        "You lead a team with a Web Search Agent and a Financial Agent.",
+        "Decide which member(s) can best answer the user's question and route to them.",
+        "Use the Financial Agent for stock prices, fundamentals, and financial analysis.",
+        "Use the Web Search Agent for general news, context, or anything not covered by financial data tools.",
+        "For questions that need both (e.g. 'latest news and fundamentals for X'), use both members and combine their answers.",
+        "Provide concise and accurate responses based on the available data.",
+    ],
+    markdown=True,
+)
+
 agent_os = AgentOS(
     name="Financial Agent OS",
     agents=[
         web_search_agent,
         financial_agent,
+    ],
+    teams=[
+        financial_team,
     ],
     # Allows the standalone chat page (hosted on a different domain) to call
     # this API from the browser. Tighten this to your chat page's exact
