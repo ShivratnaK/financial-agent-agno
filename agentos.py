@@ -46,6 +46,17 @@ agent_os = AgentOS(
 
 app = agent_os.get_app()
 
+# Serve the standalone chat UI from the same service, at /chat.
+# index.html must sit next to this file in the repo.
+from fastapi.responses import FileResponse
+import pathlib
+
+_INDEX_PATH = pathlib.Path(__file__).parent / "index.html"
+
+@app.get("/chat")
+def serve_chat():
+    return FileResponse(_INDEX_PATH)
+
 if __name__ == "__main__":
     agent_os.serve(
         app="agentos:app",
