@@ -13,7 +13,7 @@ web_search_agent = Agent(
     id="web-search-agent",
     name="Web Search Agent",
     role="You search the web for information using Tavily.",
-    model=Groq(id="openai/gpt-oss-20b", temperature=0.7,top_p=0.9),
+    model=Groq(id="openai/gpt-oss-20b", temperature=0.7,top_p=0.9, max_tokens=700, retries=3, delay_between_retries=6, exponential_backoff=True),
     tools=[TavilyTools(max_tokens=1500, search_depth="basic")],
     instructions="Use the Tavily search tool to find relevant, current information. Provide concise and accurate responses based on the search results.",
     markdown=True,
@@ -23,7 +23,7 @@ financial_agent = Agent(
     id="financial-agent",
     name="Financial Agent",
     role="You are a financial agent that can provide financial information and analysis using YFinance.",
-        model=Groq(id="openai/gpt-oss-120b"),
+        model=Groq(id="openai/gpt-oss-120b", max_tokens=900, retries=3, delay_between_retries=6, exponential_backoff=True),
     tools=[YFinanceTools()],
     instructions=[
         "Use table format for all responses.",
@@ -35,7 +35,7 @@ financial_team = Team(
     id="financial-team",
     name="Financial Research Team",
     members=[web_search_agent, financial_agent],
-    model=Groq(id="openai/gpt-oss-120b"),
+    model=Groq(id="openai/gpt-oss-120b", max_tokens=900, retries=3, delay_between_retries=6, exponential_backoff=True),
     instructions=[
         "You lead a team with a Web Search Agent and a Financial Agent.",
         "Decide which member(s) can best answer the user's question and route to them.",
