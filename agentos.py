@@ -6,8 +6,6 @@ from agno.tools.duckduckgo import DuckDuckGoTools
 from agno.tools.workspace import Workspace
 from agno.os import AgentOS
 from dotenv import load_dotenv
-import os
-import phi
 
 load_dotenv()
 
