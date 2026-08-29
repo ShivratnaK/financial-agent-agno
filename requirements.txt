@@ -1,0 +1,9 @@
+agno
+python-dotenv
+duckduckgo-search
+packaging
+yfinance
+uvicorn
+groq
+python-multipart
+openai
