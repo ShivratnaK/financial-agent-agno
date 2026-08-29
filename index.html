@@ -30,12 +30,8 @@
     font-family: var(--sans);
   }
 
-  body {
-    display: flex;
-    flex-direction: column;
-  }
+  body { display: flex; flex-direction: column; }
 
-  /* ---------- Header ---------- */
   header {
     display: flex;
     align-items: center;
@@ -45,11 +41,7 @@
     background: var(--panel);
   }
 
-  .brand {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-  }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
 
   .brand .mark {
     font-family: var(--mono);
@@ -61,12 +53,8 @@
     border-radius: 3px;
   }
 
-  .brand h1 {
-    font-size: 16px;
-    font-weight: 600;
-    margin: 0;
-    letter-spacing: 0.01em;
-  }
+  .brand h1 { font-size: 16px; font-weight: 600; margin: 0; letter-spacing: 0.01em; }
+  .brand .subtitle { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-left: 4px; }
 
   .status {
     display: flex;
@@ -77,92 +65,18 @@
     color: var(--text-dim);
   }
 
-  .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--text-dim);
-    transition: background 0.2s;
-  }
-
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-dim); transition: background 0.2s; }
   .dot.online { background: var(--green); box-shadow: 0 0 6px var(--green); }
   .dot.offline { background: #e05c5c; box-shadow: 0 0 6px #e05c5c; }
 
-  /* ---------- Layout ---------- */
-  .layout {
-    flex: 1;
-    display: flex;
-    min-height: 0;
-  }
-
-  /* ---------- Sidebar (desk) ---------- */
-  .desk {
-    width: 240px;
-    flex-shrink: 0;
-    background: var(--panel);
-    border-right: 1px solid var(--line);
-    padding: 18px 14px;
-    overflow-y: auto;
-  }
-
-  .desk-label {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--text-dim);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin: 0 0 10px 4px;
-  }
-
-  .agent-btn {
-    display: block;
-    width: 100%;
-    text-align: left;
-    background: transparent;
-    border: 1px solid transparent;
-    color: var(--text-dim);
-    border-radius: 6px;
-    padding: 10px 12px;
-    margin-bottom: 6px;
-    cursor: pointer;
-    font-family: var(--sans);
-    font-size: 13.5px;
-    transition: background 0.15s, color 0.15s, border-color 0.15s;
-  }
-
-  .agent-btn .ticker {
-    display: block;
-    font-family: var(--mono);
-    font-size: 10.5px;
-    color: var(--amber-dim);
-    margin-bottom: 2px;
-    letter-spacing: 0.06em;
-  }
-
-  .agent-btn:hover { background: var(--panel-raised); color: var(--text); }
-
-  .agent-btn.active {
-    background: var(--panel-raised);
-    border-color: var(--amber-dim);
-    color: var(--text);
-  }
-  .agent-btn.active .ticker { color: var(--amber); }
-
-  .desk-footer {
-    margin-top: 24px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-    font-size: 11px;
-    color: var(--text-dim);
-    line-height: 1.5;
-  }
-
-  /* ---------- Chat column ---------- */
   .chat-col {
     flex: 1;
     display: flex;
     flex-direction: column;
-    min-width: 0;
+    min-height: 0;
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
   }
 
   .messages {
@@ -180,17 +94,10 @@
     color: var(--text-dim);
     max-width: 420px;
   }
-
-  .empty-state .glyph {
-    font-family: var(--mono);
-    font-size: 28px;
-    color: var(--amber-dim);
-    margin-bottom: 10px;
-  }
-
+  .empty-state .glyph { font-family: var(--mono); font-size: 28px; color: var(--amber-dim); margin-bottom: 10px; }
   .empty-state p { font-size: 13px; line-height: 1.6; }
 
-  .msg { display: flex; gap: 12px; max-width: 780px; }
+  .msg { display: flex; gap: 12px; max-width: 100%; }
   .msg.user { align-self: flex-end; flex-direction: row-reverse; }
 
   .avatar {
@@ -208,77 +115,32 @@
   .msg.user .avatar { background: var(--amber-dim); color: #1a1103; }
   .msg.agent .avatar { background: var(--panel-raised); color: var(--green); border: 1px solid var(--line); }
 
-  .bubble {
-    padding: 12px 14px;
-    border-radius: 8px;
-    font-size: 14px;
-    line-height: 1.55;
-  }
+  .bubble { padding: 12px 14px; border-radius: 8px; font-size: 14px; line-height: 1.55; max-width: 620px; }
   .msg.user .bubble { background: var(--amber); color: #1a1103; border-top-right-radius: 2px; }
   .msg.agent .bubble { background: var(--panel-raised); border: 1px solid var(--line); border-top-left-radius: 2px; }
 
   .bubble p { margin: 0 0 8px 0; }
   .bubble p:last-child { margin-bottom: 0; }
 
-  .bubble table {
-    border-collapse: collapse;
-    width: 100%;
-    margin: 8px 0;
-    font-size: 12.5px;
-    font-family: var(--mono);
-  }
-  .bubble th, .bubble td {
-    border: 1px solid var(--line);
-    padding: 6px 8px;
-    text-align: left;
-  }
+  .bubble table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 12.5px; font-family: var(--mono); }
+  .bubble th, .bubble td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; }
   .bubble th { background: #10161f; color: var(--amber); }
   .msg.user .bubble table th, .msg.user .bubble table td { border-color: #b9761a; }
   .msg.user .bubble table th { background: #e08e14; }
 
-  .bubble code {
-    font-family: var(--mono);
-    background: rgba(255,255,255,0.06);
-    padding: 1px 4px;
-    border-radius: 3px;
-    font-size: 12.5px;
-  }
-
+  .bubble code { font-family: var(--mono); background: rgba(255,255,255,0.06); padding: 1px 4px; border-radius: 3px; font-size: 12.5px; }
   .bubble a { color: var(--amber); }
 
-  .thinking {
-    display: flex;
-    gap: 4px;
-    padding: 4px 0;
-  }
-  .thinking span {
-    width: 5px; height: 5px; border-radius: 50%;
-    background: var(--text-dim);
-    animation: pulse 1.2s infinite ease-in-out;
-  }
+  .thinking { display: flex; gap: 4px; padding: 4px 0; }
+  .thinking span { width: 5px; height: 5px; border-radius: 50%; background: var(--text-dim); animation: pulse 1.2s infinite ease-in-out; }
   .thinking span:nth-child(2) { animation-delay: 0.15s; }
   .thinking span:nth-child(3) { animation-delay: 0.3s; }
   @keyframes pulse { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
 
-  .error-bubble {
-    border-color: #a13333 !important;
-    color: #f0b4b4;
-  }
+  .error-bubble { border-color: #a13333 !important; color: #f0b4b4; }
 
-  /* ---------- Composer ---------- */
-  .composer {
-    border-top: 1px solid var(--line);
-    background: var(--panel);
-    padding: 14px 20px 18px;
-  }
-
-  .composer-inner {
-    display: flex;
-    align-items: flex-end;
-    gap: 10px;
-    max-width: 900px;
-    margin: 0 auto;
-  }
+  .composer { border-top: 1px solid var(--line); background: var(--panel); padding: 14px 20px 18px; }
+  .composer-inner { display: flex; align-items: flex-end; gap: 10px; }
 
   textarea {
     flex: 1;
@@ -311,30 +173,7 @@
   button.send:disabled { opacity: 0.4; cursor: not-allowed; }
   button.send:not(:disabled):hover { opacity: 0.88; }
 
-  .hint {
-    text-align: center;
-    font-family: var(--mono);
-    font-size: 10.5px;
-    color: var(--text-dim);
-    margin-top: 8px;
-  }
-
-  /* ---------- Mobile ---------- */
-  @media (max-width: 640px) {
-    .desk {
-      width: 100%;
-      border-right: none;
-      border-bottom: 1px solid var(--line);
-      padding: 12px 14px;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-    }
-    .desk-label, .desk-footer { display: none; }
-    .agent-btn { margin-bottom: 0; white-space: nowrap; }
-    .layout { flex-direction: column; }
-    .msg { max-width: 92%; }
-  }
+  .hint { text-align: center; font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); margin-top: 8px; }
 
   ::-webkit-scrollbar { width: 8px; }
   ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
@@ -346,6 +185,7 @@
   <div class="brand">
     <span class="mark">AOS</span>
     <h1>Financial Agent Desk</h1>
+    <span class="subtitle">multi-agent team</span>
   </div>
   <div class="status">
     <span class="dot" id="statusDot"></span>
@@ -353,47 +193,29 @@
   </div>
 </header>
 
-<div class="layout">
-  <aside class="desk">
-    <p class="desk-label">Desks</p>
-    <button class="agent-btn active" data-agent="financial-agent" data-label="Financial Agent">
-      <span class="ticker">$ YFI</span>
-      Financial Agent
-    </button>
-    <button class="agent-btn" data-agent="web-search-agent" data-label="Web Search Agent">
-      <span class="ticker">$ DDG</span>
-      Web Search Agent
-    </button>
-    <div class="desk-footer">
-      Each desk keeps its own conversation. Switching doesn't clear history.
+<div class="chat-col">
+  <div class="messages" id="messages">
+    <div class="empty-state" id="emptyState">
+      <div class="glyph">$</div>
+      <p>Ask anything — market news, stock fundamentals, or both. The team figures out which agent(s) to use.<br>Try: "What's the latest news and fundamentals for NVDA?"</p>
     </div>
-  </aside>
+  </div>
 
-  <div class="chat-col">
-    <div class="messages" id="messages">
-      <div class="empty-state" id="emptyState">
-        <div class="glyph">$</div>
-        <p>Ask about a stock, a company's fundamentals, or recent market news.<br>Try: "What's NVDA's P/E and how's it trending?"</p>
-      </div>
+  <div class="composer">
+    <div class="composer-inner">
+      <textarea id="input" rows="1" placeholder="Ask the desk…"></textarea>
+      <button class="send" id="sendBtn">Send</button>
     </div>
-
-    <div class="composer">
-      <div class="composer-inner">
-        <textarea id="input" rows="1" placeholder="Ask the desk…"></textarea>
-        <button class="send" id="sendBtn">Send</button>
-      </div>
-      <div class="hint">Enter to send · Shift+Enter for a new line</div>
-    </div>
+    <div class="hint">Enter to send · Shift+Enter for a new line</div>
   </div>
 </div>
 
 <script>
   // ---- Config: point this at your deployed AgentOS ----
   const API_BASE = "https://financial-agent-agno.onrender.com";
+  const TEAM_ID = "financial-team";
 
-  const sessionIds = {}; // per-agent session id, so each desk keeps its own thread
-  const histories = {};  // per-agent message history for re-render on switch
-  let currentAgent = "financial-agent";
+  let sessionId = null;
 
   const messagesEl = document.getElementById("messages");
   const emptyState = document.getElementById("emptyState");
@@ -404,11 +226,6 @@
 
   marked.setOptions({ breaks: true });
 
-  function uid() {
-    return Math.random().toString(36).slice(2) + Date.now().toString(36);
-  }
-
-  // ---- Health check against /config ----
   async function checkHealth() {
     try {
       const res = await fetch(`${API_BASE}/config`, { method: "GET" });
@@ -425,32 +242,11 @@
   }
   checkHealth();
 
-  // ---- Agent switching ----
-  document.querySelectorAll(".agent-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".agent-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentAgent = btn.dataset.agent;
-      renderHistory(currentAgent);
-    });
-  });
-
-  function renderHistory(agentId) {
-    messagesEl.innerHTML = "";
-    const hist = histories[agentId] || [];
-    if (hist.length === 0) {
-      messagesEl.appendChild(emptyState);
-      return;
-    }
-    hist.forEach(m => messagesEl.appendChild(m.el));
-    scrollToBottom();
-  }
-
   function scrollToBottom() {
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
-  function addMessage(agentId, role, text, isMarkdown) {
+  function addMessage(role, text, isMarkdown) {
     if (emptyState.parentNode === messagesEl) messagesEl.removeChild(emptyState);
 
     const wrap = document.createElement("div");
@@ -473,13 +269,10 @@
     messagesEl.appendChild(wrap);
     scrollToBottom();
 
-    if (!histories[agentId]) histories[agentId] = [];
-    histories[agentId].push({ el: wrap, role, text });
-
     return bubble;
   }
 
-  function addThinking(agentId) {
+  function addThinking() {
     if (emptyState.parentNode === messagesEl) messagesEl.removeChild(emptyState);
 
     const wrap = document.createElement("div");
@@ -501,21 +294,20 @@
     const text = input.value.trim();
     if (!text) return;
 
-    const agentId = currentAgent;
     input.value = "";
     input.style.height = "auto";
     sendBtn.disabled = true;
 
-    addMessage(agentId, "user", text, false);
-    const thinkingEl = addThinking(agentId);
+    addMessage("user", text, false);
+    const thinkingEl = addThinking();
 
     const body = new URLSearchParams();
     body.set("message", text);
     body.set("stream", "false");
-    if (sessionIds[agentId]) body.set("session_id", sessionIds[agentId]);
+    if (sessionId) body.set("session_id", sessionId);
 
     try {
-      const res = await fetch(`${API_BASE}/agents/${agentId}/runs`, {
+      const res = await fetch(`${API_BASE}/teams/${TEAM_ID}/runs`, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: body.toString(),
@@ -529,15 +321,15 @@
       }
 
       const data = await res.json();
-      if (data.session_id) sessionIds[agentId] = data.session_id;
+      if (data.session_id) sessionId = data.session_id;
 
       const content = data.content || data.messages?.slice(-1)[0]?.content || "(no response content)";
-      addMessage(agentId, "agent", content, true);
+      addMessage("agent", content, true);
       statusDot.className = "dot online";
       statusText.textContent = "connected";
     } catch (err) {
       thinkingEl.remove();
-      const bubble = addMessage(agentId, "agent", `Couldn't reach the agent: ${err.message}`, false);
+      const bubble = addMessage("agent", `Couldn't reach the team: ${err.message}`, false);
       bubble.classList.add("error-bubble");
       statusDot.className = "dot offline";
       statusText.textContent = "request failed";
