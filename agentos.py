@@ -14,7 +14,7 @@ web_search_agent = Agent(
     name="Web Search Agent",
     role="You search the web for information using Tavily.",
     model=Groq(id="openai/gpt-oss-20b", temperature=0.7,top_p=0.9),
-    tools=[TavilyTools()],
+    tools=[TavilyTools(max_tokens=1500, search_depth="basic")],
     instructions="Use the Tavily search tool to find relevant, current information. Provide concise and accurate responses based on the search results.",
     markdown=True,
 )
